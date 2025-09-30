@@ -1,7 +1,7 @@
 PreCommit:
   RuboCop:
     enabled: true
-    command: ['bundle', 'exec', 'rubocop']
+    command: ['bundle', 'exec', 'rubocop', '-f', 'github']
   Brakeman:
     enabled: true
     command: ['bundle', 'exec', 'brakeman', '-q']
