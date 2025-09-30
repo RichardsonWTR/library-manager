@@ -5,3 +5,8 @@ PreCommit:
   Brakeman:
     enabled: true
     command: ['bundle', 'exec', 'brakeman', '-q']
+
+PrePush:
+  RSpec:
+    enabled: true
+    command: ['bundle', 'exec', 'rspec']
