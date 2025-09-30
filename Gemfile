@@ -37,6 +37,10 @@ gem "thruster", require: false
 
 group :development do
   gem "overcommit"
+
+  # Guard and Guard-Rspec: automatically runs tasks when files are modified (e.g., run tests on save)
+  gem "guard", "2.19.1"
+  gem "guard-rspec", "4.7.3", require: false
 end
 
 group :development, :test do
