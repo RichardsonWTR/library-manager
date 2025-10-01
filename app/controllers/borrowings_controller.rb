@@ -8,7 +8,7 @@ class BorrowingsController < ApplicationController
   def index
     @borrowings = Borrowing.all
 
-    render json: @borrowings
+    render json: @borrowings.map { |b| borrowing_with_due_since_as_json(b) }
   end
 
   # GET /borrowings/1
@@ -55,5 +55,10 @@ class BorrowingsController < ApplicationController
     # Only allow a list of trusted parameters through - update operation
     def update_borrowing_params
       params.expect(borrowing: [ :returned_at ])
+    end
+
+    # Injecting due date on the response
+    def borrowing_with_due_since_as_json(borrowing)
+      borrowing.as_json.merge("due_since" => borrowing.due_since)
     end
 end

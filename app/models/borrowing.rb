@@ -7,6 +7,12 @@ class Borrowing < ApplicationRecord
   validate :book_must_be_available, on: :create
   validate :user_cannot_borrow_same_book_twice, on: :create
 
+  # Due date is 2 weeks after borrowed_at, only if not returned
+  def due_since
+    return nil if returned_at.present?
+    borrowed_at + 2.weeks
+  end
+
   private
 
   def returned_at_after_borrowed_at
