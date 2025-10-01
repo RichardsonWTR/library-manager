@@ -4,13 +4,25 @@ RSpec.describe "/books", type: :request do
   # This should return the minimal set of attributes required to create a valid
   # Book. As you add validations to Book, be sure to
   # adjust the attributes here as well.
-  let(:valid_attributes) {
-    skip("Add a hash of attributes valid for your model")
-  }
+  let(:valid_attributes) do
+    {
+      title: "The Da Vinci Code",
+      author: "Dan Brown",
+      genre: "Thriller",
+      isbn: "9780307474278",
+      total_copies: 5
+    }
+  end
 
-  let(:invalid_attributes) {
-    skip("Add a hash of attributes invalid for your model")
-  }
+  let(:invalid_attributes) do
+    {
+      title: nil,           # missing title
+      author: nil,          # missing author
+      genre: nil,           # missing genre
+      isbn: nil,            # missing ISBN
+      total_copies: -1      # invalid negative number
+    }
+  end
 
   # This should return the minimal set of values that should be in the headers
   # in order to pass any filters (e.g. authentication) defined in
