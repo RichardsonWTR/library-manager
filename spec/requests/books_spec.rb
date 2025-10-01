@@ -53,6 +53,12 @@ RSpec.describe "/books", type: :request do
       { attribute: :genre, value: "Sci-Fi", expected_object: :@book3 }
     ]
 
+    filters_to_return_an_empty_list = [
+      { attribute: :title, value: "The Power of Habit" },
+      { attribute: :author, value: "George Orwell" },
+      { attribute: :genre, value: "Romance" }
+    ]
+
     filters_to_return_one_item.each do |filter|
       it "returns the found books matching the given #{filter[:attribute]}" do
         get books_url, params: { filter[:attribute] => filter[:value] }, headers: valid_headers
@@ -77,12 +83,6 @@ RSpec.describe "/books", type: :request do
         ])
       end
     end
-
-    filters_to_return_an_empty_list = [
-      { attribute: :title, value: "The Power of Habit" },
-      { attribute: :author, value: "George Orwell" },
-      { attribute: :genre, value: "Romance" }
-    ]
 
     filters_to_return_an_empty_list.each do |filter|
       it "returns an empty list if no book is found with the given #{filter[:attribute]}" do
