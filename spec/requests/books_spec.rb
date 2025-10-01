@@ -79,7 +79,9 @@ RSpec.describe "/books", type: :request do
     end
 
     filters_to_return_an_empty_list = [
-      { attribute: :title, value: "The Power of Habit" }
+      { attribute: :title, value: "The Power of Habit" },
+      { attribute: :author, value: "George Orwell" },
+      { attribute: :genre, value: "Romance" }
     ]
 
     filters_to_return_an_empty_list.each do |filter|
