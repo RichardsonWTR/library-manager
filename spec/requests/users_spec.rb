@@ -84,7 +84,7 @@ RSpec.describe "/users", type: :request do
       it "renders a JSON response with errors for the new user" do
         post users_url,
              params: { user: invalid_attributes }, headers: valid_headers, as: :json
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.content_type).to match(a_string_including("application/json"))
       end
     end
@@ -124,7 +124,7 @@ RSpec.describe "/users", type: :request do
         user = User.create! valid_attributes
         patch user_url(user),
               params: { user: invalid_attributes }, headers: valid_headers, as: :json
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.content_type).to match(a_string_including("application/json"))
       end
     end
