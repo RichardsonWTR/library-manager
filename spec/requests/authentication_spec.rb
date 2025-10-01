@@ -24,6 +24,18 @@ RSpec.describe "Authentication", type: :request do
         expect(json["user"]["email"]).to eq(user.email)
       end
 
+       it "returns a JWT token with the correct attributes" do
+        post "/login", params: valid_params, as: :json
+
+        json = JSON.parse(response.body)
+        decoded = JsonWebToken.decode(json["token"])
+
+        expect(decoded).to have_key("user_id")
+        expect(decoded["user_id"]).to eq(user.id)
+
+        expect(decoded).to have_key("exp")
+      end
+
       it "saves a new JWT ID in the user field" do
         post "/login", params: valid_params, as: :json
 
