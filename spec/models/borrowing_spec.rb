@@ -34,5 +34,10 @@ RSpec.describe Borrowing, type: :model do
     it "is valid with valid attributes" do
       expect(subject).to be_valid
     end
+
+    it "is not valid without the borrowed_at" do
+      subject.borrowed_at = nil
+      expect(subject).not_to be_valid
+    end
   end
 end
