@@ -206,46 +206,57 @@ RSpec.describe "/books", type: :request do
   end
 
   describe "PATCH /update" do
-    context "with valid parameters" do
-      let(:new_attributes) do
-        {
-          title: "Angels & Demons",
-          author: "Dan Brown",
-          genre: "Thriller",
-          isbn: "9780743493468",
-          total_copies: 10
-        }
+    context "as librarian" do
+      context "with valid parameters" do
+        let(:new_attributes) do
+          {
+            title: "Angels & Demons",
+            author: "Dan Brown",
+            genre: "Thriller",
+            isbn: "9780743493468",
+            total_copies: 10
+          }
+        end
+
+        it "updates the requested book" do
+          book = Book.create! valid_attributes
+          patch book_url(book),
+                params: { book: new_attributes }, headers: valid_headers, as: :json
+          book.reload
+
+          expect(book.title).to eq(new_attributes[:title])
+          expect(book.author).to eq(new_attributes[:author])
+          expect(book.genre).to eq(new_attributes[:genre])
+          expect(book.isbn).to eq(new_attributes[:isbn])
+          expect(book.total_copies).to eq(new_attributes[:total_copies])
+        end
+
+        it "renders a JSON response with the book" do
+          book = Book.create! valid_attributes
+          patch book_url(book),
+                params: { book: new_attributes }, headers: valid_headers, as: :json
+          expect(response).to have_http_status(:ok)
+          expect(response.content_type).to match(a_string_including("application/json"))
+        end
       end
 
-      it "updates the requested book" do
-        book = Book.create! valid_attributes
-        patch book_url(book),
-              params: { book: new_attributes }, headers: valid_headers, as: :json
-        book.reload
-
-        expect(book.title).to eq(new_attributes[:title])
-        expect(book.author).to eq(new_attributes[:author])
-        expect(book.genre).to eq(new_attributes[:genre])
-        expect(book.isbn).to eq(new_attributes[:isbn])
-        expect(book.total_copies).to eq(new_attributes[:total_copies])
-      end
-
-      it "renders a JSON response with the book" do
-        book = Book.create! valid_attributes
-        patch book_url(book),
-              params: { book: new_attributes }, headers: valid_headers, as: :json
-        expect(response).to have_http_status(:ok)
-        expect(response.content_type).to match(a_string_including("application/json"))
+      context "with invalid parameters" do
+        it "renders a JSON response with errors for the book" do
+          book = Book.create! valid_attributes
+          patch book_url(book),
+                params: { book: invalid_attributes }, headers: valid_headers, as: :json
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(response.content_type).to match(a_string_including("application/json"))
+        end
       end
     end
 
-    context "with invalid parameters" do
-      it "renders a JSON response with errors for the book" do
+    context "as member" do
+      it "is forbidden" do
         book = Book.create! valid_attributes
-        patch book_url(book),
-              params: { book: invalid_attributes }, headers: valid_headers, as: :json
-        expect(response).to have_http_status(:unprocessable_content)
-        expect(response.content_type).to match(a_string_including("application/json"))
+          patch book_url(book),
+                params: { book: valid_attributes }, headers: valid_member_headers, as: :json
+        expect(response).to have_http_status(:forbidden)
       end
     end
   end
