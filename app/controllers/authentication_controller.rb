@@ -1,5 +1,5 @@
 class AuthenticationController < ApplicationController
-  include Authenticable
+  include JwtAuthenticatable
 
   skip_before_action :authenticate_request, only: [ :login ]
 

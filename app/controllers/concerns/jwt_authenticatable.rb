@@ -1,4 +1,4 @@
-module Authenticable
+module JwtAuthenticatable
   extend ActiveSupport::Concern
 
   included do
