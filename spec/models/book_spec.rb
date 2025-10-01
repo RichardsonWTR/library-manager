@@ -20,5 +20,10 @@ RSpec.describe Book, type: :model do
       subject.title = nil
       expect(subject).not_to be_valid
     end
+
+    it "is not valid without an author" do
+      subject.author = nil
+      expect(subject).not_to be_valid
+    end
   end
 end
