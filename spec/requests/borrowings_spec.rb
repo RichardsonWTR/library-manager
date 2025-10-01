@@ -23,6 +23,16 @@ RSpec.describe "/borrowings", type: :request do
     )
   end
 
+  let!(:book2) do
+    Book.create!(
+      title: "Angels & Demons",
+      author: "Dan Brown",
+      genre: "Thriller",
+      isbn: "9780743493468",
+      total_copies: 10
+    )
+  end
+
   let!(:user) do
     User.create!(
       name: "Alice",
@@ -45,7 +55,11 @@ RSpec.describe "/borrowings", type: :request do
   end
 
   let(:invalid_attributes) {
-    skip("Add a hash of attributes invalid for your model")
+    {
+      book_id: nil,
+      user_id: nil,
+      borrowed_at: nil
+    }
   }
 
   # This should return the minimal set of values that should be in the headers
@@ -109,7 +123,9 @@ RSpec.describe "/borrowings", type: :request do
   describe "PATCH /update" do
     context "with valid parameters" do
       let(:new_attributes) {
-        skip("Add a hash of attributes valid for your model")
+        {
+          book_id: book2.id
+        }
       }
 
       it "updates the requested borrowing" do
@@ -117,7 +133,7 @@ RSpec.describe "/borrowings", type: :request do
         patch borrowing_url(borrowing),
               params: { borrowing: new_attributes }, headers: valid_headers, as: :json
         borrowing.reload
-        skip("Add assertions for updated state")
+        expect(borrowing.book_id).to eq(new_attributes[:book_id])
       end
 
       it "renders a JSON response with the borrowing" do
