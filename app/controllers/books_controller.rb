@@ -11,6 +11,9 @@ class BooksController < ApplicationController
     # Optional filter by author
     @books = @books.where("author LIKE ?", "%#{params[:author]}%") if params[:author].present?
 
+    # Optional filter by genre
+    @books = @books.where("genre LIKE ?", "%#{params[:genre]}%") if params[:genre].present?
+
     render json: @books
   end
 
