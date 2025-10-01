@@ -47,13 +47,13 @@ RSpec.describe "/books", type: :request do
       @book3 = Book.create!(title: "Dune", author: "Frank Herbert", genre: "Sci-Fi", isbn: "9780441013593", total_copies: 5)
     end
 
-    filters = [
+    filters_to_return_one_item = [
       { attribute: :title, value: "Angels & Demons", expected_object: :@book2 },
       { attribute: :author, value: "Frank Herbert", expected_object: :@book3 },
       { attribute: :genre, value: "Sci-Fi", expected_object: :@book3 }
     ]
 
-    filters.each do |filter|
+    filters_to_return_one_item.each do |filter|
       it "returns the found books matching the given #{filter[:attribute]}" do
         get books_url, params: { filter[:attribute] => filter[:value] }, headers: valid_headers
 
