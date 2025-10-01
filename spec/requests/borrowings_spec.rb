@@ -51,7 +51,8 @@ RSpec.describe "/borrowings", type: :request do
     {
       book_id: book.id,
       user_id: member_user.id,
-      borrowed_at: Time.current
+      borrowed_at: Time.current,
+      returned_at: nil
     }
   end
 
@@ -137,7 +138,7 @@ RSpec.describe "/borrowings", type: :request do
     context "with valid parameters" do
       let(:new_attributes) {
         {
-          book_id: book2.id
+          returned_at: Time.current
         }
       }
 
@@ -146,7 +147,7 @@ RSpec.describe "/borrowings", type: :request do
         patch borrowing_url(borrowing),
               params: { borrowing: new_attributes }, headers: valid_member_headers, as: :json
         borrowing.reload
-        expect(borrowing.book_id).to eq(new_attributes[:book_id])
+        expect(borrowing.returned_at).to be_present
       end
 
       it "renders a JSON response with the borrowing" do
@@ -162,9 +163,20 @@ RSpec.describe "/borrowings", type: :request do
       it "renders a JSON response with errors for the borrowing" do
         borrowing = Borrowing.create! valid_attributes
         patch borrowing_url(borrowing),
-              params: { borrowing: invalid_attributes }, headers: valid_member_headers, as: :json
+              params: { borrowing: { returned_at: 1.day.ago } }, headers: valid_member_headers, as: :json
         expect(response).to have_http_status(:unprocessable_content)
         expect(response.content_type).to match(a_string_including("application/json"))
+      end
+
+      context "with forbidden parameters to update" do
+        it "renders a JSON response with errors for the borrowing" do
+          borrowing = Borrowing.create! valid_attributes
+          patch borrowing_url(borrowing),
+                params: { borrowing: { book_id: book.id } }, headers: valid_member_headers, as: :json
+
+          expect(response).to have_http_status(:bad_request)
+          expect(response.content_type).to match(a_string_including("application/json"))
+        end
       end
     end
   end

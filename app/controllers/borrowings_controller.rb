@@ -28,7 +28,7 @@ class BorrowingsController < ApplicationController
 
   # PATCH/PUT /borrowings/1
   def update
-    if @borrowing.update(borrowing_params)
+    if @borrowing.update(update_borrowing_params)
       render json: @borrowing
     else
       render json: @borrowing.errors, status: :unprocessable_content
@@ -49,5 +49,10 @@ class BorrowingsController < ApplicationController
     # Only allow a list of trusted parameters through.
     def borrowing_params
       params.expect(borrowing: [ :book_id, :user_id, :borrowed_at, :returned_at ])
+    end
+
+    # Only allow a list of trusted parameters through - update operation
+    def update_borrowing_params
+      params.expect(borrowing: [ :returned_at ])
     end
 end
