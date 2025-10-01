@@ -1,0 +1,20 @@
+class SessionsController < ApplicationController
+  include Authenticable
+
+  skip_before_action :authenticate_request, only: [ :login ]
+
+  # POST /login
+  def login
+    user = User.find_by(email: params[:email])
+
+    if user&.authenticate(params[:password])
+      token = JsonWebToken.encode(user_id: user.id)
+      render json: {
+        token: token,
+        user: { id: user.id, name: user.name, email: user.email }
+      }, status: :ok
+    else
+      render json: { errors: "Invalid email or password" }, status: :unauthorized
+    end
+  end
+end
