@@ -49,7 +49,7 @@ RSpec.describe "/books", type: :request do
   # in order to pass any filters (e.g. authentication) defined in
   # BooksController, or in your router and rack
   # middleware. Be sure to keep this updated too.
-  let(:valid_headers) {
+  let(:valid_librarian_headers) {
     auth_headers_for(librarian_user)
   }
 
@@ -60,7 +60,7 @@ RSpec.describe "/books", type: :request do
   describe "GET /index" do
     it "renders a successful response" do
       Book.create! valid_attributes
-      get books_url, headers: valid_headers, as: :json
+      get books_url, headers: valid_librarian_headers, as: :json
       expect(response).to be_successful
     end
   end
@@ -86,7 +86,7 @@ RSpec.describe "/books", type: :request do
 
     filters_to_return_one_item.each do |filter|
       it "returns the found books matching the given #{filter[:attribute]}" do
-        get books_url, params: { filter[:attribute] => filter[:value] }, headers: valid_headers
+        get books_url, params: { filter[:attribute] => filter[:value] }, headers: valid_librarian_headers
 
         expect(response).to be_successful
         expect(response.content_type).to match(a_string_including("application/json"))
@@ -111,7 +111,7 @@ RSpec.describe "/books", type: :request do
 
     filters_to_return_an_empty_list.each do |filter|
       it "returns an empty list if no book is found with the given #{filter[:attribute]}" do
-        get books_url, params: { filter[:attribute] => filter[:value] }, headers: valid_headers
+        get books_url, params: { filter[:attribute] => filter[:value] }, headers: valid_librarian_headers
 
         expect(response).to be_successful
         expect(response.content_type).to match(a_string_including("application/json"))
@@ -122,7 +122,7 @@ RSpec.describe "/books", type: :request do
     end
 
     it "returns the found books matching multiple criteria" do
-        get books_url, params: { author: "Dan Brown", genre: "Thriller" }, headers: valid_headers
+        get books_url, params: { author: "Dan Brown", genre: "Thriller" }, headers: valid_librarian_headers
 
         expect(response).to be_successful
         expect(response.content_type).to match(a_string_including("application/json"))
@@ -157,7 +157,7 @@ RSpec.describe "/books", type: :request do
   describe "GET /show" do
     it "renders a successful response" do
       book = Book.create! valid_attributes
-      get book_url(book), headers: valid_headers
+      get book_url(book), headers: valid_librarian_headers
       expect(response).to be_successful
     end
   end
@@ -168,13 +168,13 @@ RSpec.describe "/books", type: :request do
         it "creates a new Book" do
           expect {
             post books_url,
-                params: { book: valid_attributes }, headers: valid_headers, as: :json
+                params: { book: valid_attributes }, headers: valid_librarian_headers, as: :json
           }.to change(Book, :count).by(1)
         end
 
         it "renders a JSON response with the new book" do
           post books_url,
-              params: { book: valid_attributes }, headers: valid_headers, as: :json
+              params: { book: valid_attributes }, headers: valid_librarian_headers, as: :json
           expect(response).to have_http_status(:created)
           expect(response.content_type).to match(a_string_including("application/json"))
         end
@@ -190,7 +190,7 @@ RSpec.describe "/books", type: :request do
 
         it "renders a JSON response with errors for the new book" do
           post books_url,
-              params: { book: invalid_attributes }, headers: valid_headers, as: :json
+              params: { book: invalid_attributes }, headers: valid_librarian_headers, as: :json
           expect(response).to have_http_status(:unprocessable_content)
           expect(response.content_type).to match(a_string_including("application/json"))
         end
@@ -221,7 +221,7 @@ RSpec.describe "/books", type: :request do
         it "updates the requested book" do
           book = Book.create! valid_attributes
           patch book_url(book),
-                params: { book: new_attributes }, headers: valid_headers, as: :json
+                params: { book: new_attributes }, headers: valid_librarian_headers, as: :json
           book.reload
 
           expect(book.title).to eq(new_attributes[:title])
@@ -234,7 +234,7 @@ RSpec.describe "/books", type: :request do
         it "renders a JSON response with the book" do
           book = Book.create! valid_attributes
           patch book_url(book),
-                params: { book: new_attributes }, headers: valid_headers, as: :json
+                params: { book: new_attributes }, headers: valid_librarian_headers, as: :json
           expect(response).to have_http_status(:ok)
           expect(response.content_type).to match(a_string_including("application/json"))
         end
@@ -244,7 +244,7 @@ RSpec.describe "/books", type: :request do
         it "renders a JSON response with errors for the book" do
           book = Book.create! valid_attributes
           patch book_url(book),
-                params: { book: invalid_attributes }, headers: valid_headers, as: :json
+                params: { book: invalid_attributes }, headers: valid_librarian_headers, as: :json
           expect(response).to have_http_status(:unprocessable_content)
           expect(response.content_type).to match(a_string_including("application/json"))
         end
@@ -265,7 +265,7 @@ RSpec.describe "/books", type: :request do
     it "destroys the requested book" do
       book = Book.create! valid_attributes
       expect {
-        delete book_url(book), headers: valid_headers, as: :json
+        delete book_url(book), headers: valid_librarian_headers, as: :json
       }.to change(Book, :count).by(-1)
     end
   end
