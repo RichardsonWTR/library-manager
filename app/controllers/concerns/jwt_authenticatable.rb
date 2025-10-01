@@ -18,4 +18,10 @@ module JwtAuthenticatable
       render json: { errors: "Unauthorized" }, status: :unauthorized
     end
   end
+
+  def authorize_librarian!
+    unless current_user&.librarian?
+      render json: { error: "Forbidden" }, status: :forbidden
+    end
+  end
 end
