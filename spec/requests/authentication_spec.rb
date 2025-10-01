@@ -37,4 +37,18 @@ RSpec.describe "Authentication", type: :request do
       end
     end
   end
+
+  describe "DELETE /logout" do
+    context "with Authorization header" do
+      let(:token) { JsonWebToken.encode(user_id: user.id) }
+
+      it "returns a success message" do
+        delete "/logout", headers: { "Authorization" => "Bearer #{token}" }, as: :json
+
+        expect(response).to have_http_status(:ok)
+        json = JSON.parse(response.body)
+        expect(json["message"]).to eq("Logged out successfully")
+      end
+    end
+  end
 end

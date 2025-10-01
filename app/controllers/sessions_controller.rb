@@ -17,4 +17,10 @@ class SessionsController < ApplicationController
       render json: { errors: "Invalid email or password" }, status: :unauthorized
     end
   end
+
+  # DELETE /logout
+  def logout
+    # TODO: implement a blocklist until the token isn't expired
+    render json: { message: "Logged out successfully" }, status: :ok
+  end
 end
