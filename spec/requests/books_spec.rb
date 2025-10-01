@@ -78,14 +78,20 @@ RSpec.describe "/books", type: :request do
       end
     end
 
-    it "returns an empty list if no book is found with the given title" do
-      get books_url, params: { title: "The Power of Habit" }, headers: valid_headers
+    filters_to_return_an_empty_list = [
+      { attribute: :title, value: "The Power of Habit" }
+    ]
 
-      expect(response).to be_successful
-      expect(response.content_type).to match(a_string_including("application/json"))
+    filters_to_return_an_empty_list.each do |filter|
+      it "returns an empty list if no book is found with the given #{filter[:attribute]}" do
+        get books_url, params: { filter[:attribute] => filter[:value] }, headers: valid_headers
 
-      json = JSON.parse(response.body)
-      expect(json).to eq([])
+        expect(response).to be_successful
+        expect(response.content_type).to match(a_string_including("application/json"))
+
+        json = JSON.parse(response.body)
+        expect(json).to eq([])
+      end
     end
   end
 
