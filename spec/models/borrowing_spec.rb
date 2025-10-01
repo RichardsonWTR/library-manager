@@ -72,4 +72,14 @@ RSpec.describe Borrowing, type: :model do
       expect(subject).to be_valid
     end
   end
+
+
+  it "does not allow the same user to borrow the same book multiple times" do
+    Borrowing.create!(user: member_user, book: book, borrowed_at: 1.day.ago)
+
+    duplicate = Borrowing.new(user: member_user, book: book, borrowed_at: Time.current)
+
+    expect(duplicate).not_to be_valid
+    expect(duplicate.errors[:base]).to include("User cannot borrow the same book multiple times")
+  end
 end
