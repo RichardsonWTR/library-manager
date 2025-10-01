@@ -3,17 +3,7 @@ class BooksController < ApplicationController
 
   # GET /books
   def index
-    @books = Book.all
-
-    # Optional filter by title
-    @books = @books.where("title LIKE ?", "%#{params[:title]}%") if params[:title].present?
-
-    # Optional filter by author
-    @books = @books.where("author LIKE ?", "%#{params[:author]}%") if params[:author].present?
-
-    # Optional filter by genre
-    @books = @books.where("genre LIKE ?", "%#{params[:genre]}%") if params[:genre].present?
-
+    @books = Book.filter(params)
     render json: @books
   end
 
