@@ -22,7 +22,7 @@ class AuthenticationController < ApplicationController
 
   # DELETE /logout
   def logout
-    # TODO: implement a blocklist until the token isn't expired
+    @current_user.update!(jti: SecureRandom.uuid)
     render json: { message: "Logged out successfully" }, status: :ok
   end
 end

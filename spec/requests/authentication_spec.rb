@@ -75,6 +75,15 @@ RSpec.describe "Authentication", type: :request do
         json = JSON.parse(response.body)
         expect(json["message"]).to eq("Logged out successfully")
       end
+
+      it "invalidates the token by updating the JWT ID" do
+        jwt_id = SecureRandom.uuid
+        user.update!(jti: jwt_id)
+        delete "/logout", headers: { "Authorization" => "Bearer #{token}" }, as: :json
+
+        user.reload
+        expect(user.jti).not_to eq(jwt_id)
+      end
     end
   end
 end
