@@ -1,3 +1,3 @@
 class Book < ApplicationRecord
-    validates :title, :author, :genre, presence: true
+    validates :title, :author, :genre, :isbn, presence: true
 end

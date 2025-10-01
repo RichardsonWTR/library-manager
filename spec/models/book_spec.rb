@@ -30,5 +30,10 @@ RSpec.describe Book, type: :model do
       subject.genre = nil
       expect(subject).not_to be_valid
     end
+
+    it "is not valid without an isbn" do
+      subject.isbn = nil
+      expect(subject).not_to be_valid
+    end
   end
 end
