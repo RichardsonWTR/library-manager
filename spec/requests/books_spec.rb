@@ -68,6 +68,16 @@ RSpec.describe "/books", type: :request do
         }
       ])
     end
+
+    it "returns an empty list if no book is found with the given title" do
+      get books_url, params: { title: "The Power of Habit" }, headers: valid_headers
+
+      expect(response).to be_successful
+      expect(response.content_type).to match(a_string_including("application/json"))
+
+      json = JSON.parse(response.body)
+      expect(json).to eq([])
+    end
   end
 
   describe "GET /show" do
