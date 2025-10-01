@@ -35,6 +35,16 @@ RSpec.describe Borrowing, type: :model do
       expect(subject).to be_valid
     end
 
+    it "is not valid without the user" do
+      subject.user = nil
+      expect(subject).not_to be_valid
+    end
+
+    it "is not valid without the book" do
+      subject.book = nil
+      expect(subject).not_to be_valid
+    end
+
     it "is not valid without the borrowed_at" do
       subject.borrowed_at = nil
       expect(subject).not_to be_valid
