@@ -1,6 +1,8 @@
 class Book < ApplicationRecord
     validates :title, :author, :genre, :isbn, :total_copies, presence: true
 
+    has_many :borrowings, dependent: :restrict_with_error
+
     def self.filter(params)
         books = all
         filters = []
