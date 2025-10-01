@@ -1,5 +1,38 @@
 require 'rails_helper'
 
 RSpec.describe Borrowing, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+  let(:member_user) do
+    User.create!(
+      name: "Alice",
+      email: "alice@example.com",
+      password: "password123",
+      password_confirmation: "password123",
+      role: :member
+    )
+  end
+
+  let(:book) do
+    Book.create!(
+      title: "Inferno",
+      author: "Dan Brown",
+      genre: "Thriller",
+      isbn: "9780804172264",
+      total_copies: 7
+    )
+  end
+
+  subject do
+    described_class.new(
+     user: member_user,
+     book: book,
+     borrowed_at: Time.current,
+     returned_at: nil
+    )
+  end
+
+   describe "validations" do
+    it "is valid with valid attributes" do
+      expect(subject).to be_valid
+    end
+  end
 end
