@@ -84,16 +84,27 @@ RSpec.describe "/books", type: :request do
 
   describe "PATCH /update" do
     context "with valid parameters" do
-      let(:new_attributes) {
-        skip("Add a hash of attributes valid for your model")
-      }
+      let(:new_attributes) do
+        {
+          title: "Angels & Demons",
+          author: "Dan Brown",
+          genre: "Thriller",
+          isbn: "9780743493468",
+          total_copies: 10
+        }
+      end
 
       it "updates the requested book" do
         book = Book.create! valid_attributes
         patch book_url(book),
               params: { book: new_attributes }, headers: valid_headers, as: :json
         book.reload
-        skip("Add assertions for updated state")
+
+        expect(book.title).to eq(new_attributes[:title])
+        expect(book.author).to eq(new_attributes[:author])
+        expect(book.genre).to eq(new_attributes[:genre])
+        expect(book.isbn).to eq(new_attributes[:isbn])
+        expect(book.total_copies).to eq(new_attributes[:total_copies])
       end
 
       it "renders a JSON response with the book" do
