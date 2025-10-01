@@ -1,3 +1,3 @@
 class User < ApplicationRecord
-    validates :name, :email, presence: true
+    validates :name, :email, :password_digest, presence: true
 end
