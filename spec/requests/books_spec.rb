@@ -40,7 +40,7 @@ RSpec.describe "/books", type: :request do
     end
   end
 
-  describe "GET /books with title filter" do
+  describe "GET /books with filters" do
     before do
       @book1 = Book.create!(title: "Inferno", author: "Dan Brown", genre: "Thriller", isbn: "9780804172264", total_copies: 7)
       @book2 = Book.create!(title: "Angels & Demons", author: "Dan Brown", genre: "Thriller", isbn: "9780743493468", total_copies: 10)
