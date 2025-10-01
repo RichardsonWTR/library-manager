@@ -95,6 +95,38 @@ RSpec.describe "/books", type: :request do
         expect(json).to eq([])
       end
     end
+
+    it "returns the found books matching multiple criteria" do
+        get books_url, params: { author: "Dan Brown", genre: "Thriller" }, headers: valid_headers
+
+        expect(response).to be_successful
+        expect(response.content_type).to match(a_string_including("application/json"))
+
+        json = JSON.parse(response.body)
+
+        expect(json).to eq([
+          {
+            "id" => @book1.id,
+            "title" => @book1.title,
+            "author" => @book1.author,
+            "genre" => @book1.genre,
+            "isbn" => @book1.isbn,
+            "total_copies" => @book1.total_copies,
+            "created_at" => @book1.created_at.as_json,
+            "updated_at" => @book1.updated_at.as_json
+          },
+          {
+            "id" => @book2.id,
+            "title" => @book2.title,
+            "author" => @book2.author,
+            "genre" => @book2.genre,
+            "isbn" => @book2.isbn,
+            "total_copies" => @book2.total_copies,
+            "created_at" => @book2.created_at.as_json,
+            "updated_at" => @book2.updated_at.as_json
+          }
+        ])
+      end
   end
 
   describe "GET /show" do
