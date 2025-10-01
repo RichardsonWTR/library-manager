@@ -57,5 +57,19 @@ RSpec.describe Borrowing, type: :model do
       expect(subject).not_to be_valid
       expect(subject.errors[:returned_at]).to include("must be after borrowed_at")
     end
+
+    it "is valid if returned_at is after borrowed_at" do
+      subject.borrowed_at = Time.current
+      subject.returned_at = 1.day.from_now
+
+      expect(subject).to be_valid
+    end
+
+    it "is valid if returned_at is nil" do
+      subject.borrowed_at = Time.current
+      subject.returned_at = nil
+
+      expect(subject).to be_valid
+    end
   end
 end
