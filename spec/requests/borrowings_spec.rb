@@ -116,7 +116,7 @@ RSpec.describe "/borrowings", type: :request do
         it "renders a JSON response with errors for the new borrowing" do
           post borrowings_url,
               params: { borrowing: invalid_attributes }, headers: valid_member_headers, as: :json
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
           expect(response.content_type).to match(a_string_including("application/json"))
         end
       end
@@ -163,7 +163,7 @@ RSpec.describe "/borrowings", type: :request do
         borrowing = Borrowing.create! valid_attributes
         patch borrowing_url(borrowing),
               params: { borrowing: invalid_attributes }, headers: valid_member_headers, as: :json
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.content_type).to match(a_string_including("application/json"))
       end
     end
