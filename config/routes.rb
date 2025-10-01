@@ -2,8 +2,8 @@ Rails.application.routes.draw do
   resources :users
   resources :books
 
-  post "login", to: "sessions#login"
-  delete "logout", to: "sessions#logout"
+  post "login", to: "authentication#login"
+  delete "logout", to: "authentication#logout"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

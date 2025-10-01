@@ -1,4 +1,4 @@
-class SessionsController < ApplicationController
+class AuthenticationController < ApplicationController
   include Authenticable
 
   skip_before_action :authenticate_request, only: [ :login ]
