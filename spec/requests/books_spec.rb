@@ -40,6 +40,36 @@ RSpec.describe "/books", type: :request do
     end
   end
 
+  describe "GET /books with title filter" do
+    before do
+      @book1 = Book.create!(title: "The Da Vinci Code", author: "Dan Brown", genre: "Thriller", isbn: "9780307474278", total_copies: 5)
+      @book2 = Book.create!(title: "Angels & Demons", author: "Dan Brown", genre: "Thriller", isbn: "9780743493468", total_copies: 10)
+      @book3 = Book.create!(title: "Inferno", author: "Dan Brown", genre: "Thriller", isbn: "9780804172264", total_copies: 7)
+    end
+
+    it "returns the found books matching the given title" do
+      get books_url, params: { title: "Angels & Demons" }, headers: valid_headers
+
+      expect(response).to be_successful
+      expect(response.content_type).to match(a_string_including("application/json"))
+
+      json = JSON.parse(response.body)
+
+      expect(json).to eq([
+        {
+          "id" => @book2.id,
+          "title" => "Angels & Demons",
+          "author" => "Dan Brown",
+          "genre" => "Thriller",
+          "isbn" => "9780743493468",
+          "total_copies" => 10,
+          "created_at" => @book2.created_at.as_json,
+          "updated_at" => @book2.updated_at.as_json
+        }
+      ])
+    end
+  end
+
   describe "GET /show" do
     it "renders a successful response" do
       book = Book.create! valid_attributes

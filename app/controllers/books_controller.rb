@@ -5,6 +5,9 @@ class BooksController < ApplicationController
   def index
     @books = Book.all
 
+    # Optional filter by title
+    @books = @books.where("title LIKE ?", "%#{params[:title]}%") if params[:title].present?
+
     render json: @books
   end
 
