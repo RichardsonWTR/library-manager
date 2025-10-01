@@ -35,5 +35,10 @@ RSpec.describe Book, type: :model do
       subject.isbn = nil
       expect(subject).not_to be_valid
     end
+
+    it "is not valid without total_copies" do
+      subject.total_copies = nil
+      expect(subject).not_to be_valid
+    end
   end
 end
