@@ -120,6 +120,16 @@ RSpec.describe "/borrowings", type: :request do
           expect(response.content_type).to match(a_string_including("application/json"))
         end
       end
+
+      context "unavailable copies to borrow" do
+        it "returns an error" do
+          book.update!(total_copies: 1)
+          Borrowing.create!(valid_attributes)
+
+          post borrowings_url, params: { borrowing: valid_attributes }, headers: valid_member_headers, as: :json
+          expect(response).to have_http_status(:unprocessable_content)
+        end
+      end
     end
   end
 

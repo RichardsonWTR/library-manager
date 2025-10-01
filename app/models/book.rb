@@ -22,4 +22,12 @@ class Book < ApplicationRecord
         books = books.where(filters.inject(:and)) if filters.any?
         books
     end
+
+    def available_copies
+        total_copies - borrowings.where(returned_at: nil).count
+    end
+
+    def available?
+        available_copies > 0
+    end
 end
