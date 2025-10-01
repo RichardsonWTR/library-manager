@@ -44,6 +44,16 @@ RSpec.describe "/borrowings", type: :request do
     )
   end
 
+  let!(:librarian_user) do
+    User.create!(
+      name: "Bob",
+      email: "bob@example.com",
+      password: "password123",
+      password_confirmation: "password123",
+      role: :librarian
+    )
+  end
+
   # This should return the minimal set of attributes required to create a valid
   # Borrowing. As you add validations to Borrowing, be sure to
   # adjust the attributes here as well.
@@ -70,6 +80,10 @@ RSpec.describe "/borrowings", type: :request do
   # middleware. Be sure to keep this updated too.
   let(:valid_member_headers) {
     auth_headers_for(member_user)
+  }
+
+  let(:valid_librarian_headers) {
+    auth_headers_for(librarian_user)
   }
 
   describe "GET /index" do
@@ -141,41 +155,53 @@ RSpec.describe "/borrowings", type: :request do
           returned_at: Time.current
         }
       }
+      context "as librarian" do
+        it "updates the requested borrowing" do
+          borrowing = Borrowing.create! valid_attributes
+          patch borrowing_url(borrowing),
+                params: { borrowing: new_attributes }, headers: valid_librarian_headers, as: :json
+          borrowing.reload
+          expect(borrowing.returned_at).to be_present
+        end
 
-      it "updates the requested borrowing" do
-        borrowing = Borrowing.create! valid_attributes
-        patch borrowing_url(borrowing),
-              params: { borrowing: new_attributes }, headers: valid_member_headers, as: :json
-        borrowing.reload
-        expect(borrowing.returned_at).to be_present
+        it "renders a JSON response with the borrowing" do
+          borrowing = Borrowing.create! valid_attributes
+          patch borrowing_url(borrowing),
+                params: { borrowing: new_attributes }, headers: valid_librarian_headers, as: :json
+          expect(response).to have_http_status(:ok)
+          expect(response.content_type).to match(a_string_including("application/json"))
+        end
       end
 
-      it "renders a JSON response with the borrowing" do
-        borrowing = Borrowing.create! valid_attributes
-        patch borrowing_url(borrowing),
-              params: { borrowing: new_attributes }, headers: valid_member_headers, as: :json
-        expect(response).to have_http_status(:ok)
-        expect(response.content_type).to match(a_string_including("application/json"))
+      context "as member" do
+        it "is forbidden" do
+          borrowing = Borrowing.create! valid_attributes
+          patch borrowing_url(borrowing),
+                params: { borrowing: new_attributes }, headers: valid_member_headers, as: :json
+          expect(response).to have_http_status(:forbidden)
+        end
       end
     end
 
-    context "with invalid parameters" do
-      it "renders a JSON response with errors for the borrowing" do
-        borrowing = Borrowing.create! valid_attributes
-        patch borrowing_url(borrowing),
-              params: { borrowing: { returned_at: 1.day.ago } }, headers: valid_member_headers, as: :json
-        expect(response).to have_http_status(:unprocessable_content)
-        expect(response.content_type).to match(a_string_including("application/json"))
-      end
-
-      context "with forbidden parameters to update" do
+    context "as librarian" do
+      context "with invalid parameters" do
         it "renders a JSON response with errors for the borrowing" do
           borrowing = Borrowing.create! valid_attributes
           patch borrowing_url(borrowing),
-                params: { borrowing: { book_id: book.id } }, headers: valid_member_headers, as: :json
-
-          expect(response).to have_http_status(:bad_request)
+                params: { borrowing: { returned_at: 1.day.ago } }, headers: valid_librarian_headers, as: :json
+          expect(response).to have_http_status(:unprocessable_content)
           expect(response.content_type).to match(a_string_including("application/json"))
+        end
+
+        context "with forbidden parameters to update" do
+          it "renders a JSON response with errors for the borrowing" do
+            borrowing = Borrowing.create! valid_attributes
+            patch borrowing_url(borrowing),
+                  params: { borrowing: { book_id: book.id } }, headers: valid_librarian_headers, as: :json
+
+            expect(response).to have_http_status(:bad_request)
+            expect(response.content_type).to match(a_string_including("application/json"))
+          end
         end
       end
     end
