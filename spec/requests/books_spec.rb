@@ -48,7 +48,8 @@ RSpec.describe "/books", type: :request do
     end
 
     filters = [
-      { attribute: :title, value: "Angels & Demons", expected_object: :@book2 }
+      { attribute: :title, value: "Angels & Demons", expected_object: :@book2 },
+      { attribute: :author, value: "Frank Herbert", expected_object: :@book3 }
     ]
 
     filters.each do |filter|
