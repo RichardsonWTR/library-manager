@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_01_211841) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_01_231501) do
   create_table "books", force: :cascade do |t|
     t.string "title"
     t.string "author"
@@ -29,6 +29,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_01_211841) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["book_id"], name: "index_borrowings_on_book_id"
+    t.index ["user_id", "book_id"], name: "index_unique_borrowings", unique: true
     t.index ["user_id"], name: "index_borrowings_on_user_id"
   end
 
