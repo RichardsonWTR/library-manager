@@ -23,6 +23,14 @@ RSpec.describe "Authentication", type: :request do
         expect(json["user"]["id"]).to eq(user.id)
         expect(json["user"]["email"]).to eq(user.email)
       end
+
+      it "saves a new JWT ID in the user field" do
+        post "/login", params: valid_params, as: :json
+
+        user.reload
+
+        expect(user.jti).to be_present
+      end
     end
 
     context "with invalid credentials" do

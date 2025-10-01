@@ -9,6 +9,8 @@ class SessionsController < ApplicationController
 
     if user&.authenticate(params[:password])
       token = JsonWebToken.encode(user_id: user.id)
+      user.update!(jti: SecureRandom.uuid)
+
       render json: {
         token: token,
         user: { id: user.id, name: user.name, email: user.email }
