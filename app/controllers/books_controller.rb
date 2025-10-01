@@ -1,5 +1,8 @@
 class BooksController < ApplicationController
+  include JwtAuthenticatable
+
   before_action :set_book, only: %i[ show update destroy ]
+  before_action :authorize_librarian!, only: %i[ create update destroy ]
 
   # GET /books
   def index
