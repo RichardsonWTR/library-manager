@@ -208,11 +208,21 @@ RSpec.describe "/borrowings", type: :request do
   end
 
   describe "DELETE /destroy" do
-    it "destroys the requested borrowing" do
-      borrowing = Borrowing.create! valid_attributes
-      expect {
+    context "as librarian" do
+      it "destroys the requested borrowing" do
+        borrowing = Borrowing.create! valid_attributes
+        expect {
+          delete borrowing_url(borrowing), headers: valid_librarian_headers, as: :json
+        }.to change(Borrowing, :count).by(-1)
+      end
+    end
+
+    context "as member" do
+      it "is forbidden" do
+        borrowing = Borrowing.create! valid_attributes
         delete borrowing_url(borrowing), headers: valid_member_headers, as: :json
-      }.to change(Borrowing, :count).by(-1)
+        expect(response).to have_http_status(:forbidden)
+      end
     end
   end
 end

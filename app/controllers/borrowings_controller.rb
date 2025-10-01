@@ -2,7 +2,7 @@ class BorrowingsController < ApplicationController
   include JwtAuthenticatable
 
   before_action :set_borrowing, only: %i[ show update destroy ]
-  before_action :authorize_librarian!, only: %i[ update ]
+  before_action :authorize_librarian!, only: %i[ update destroy ]
 
   # GET /borrowings
   def index
