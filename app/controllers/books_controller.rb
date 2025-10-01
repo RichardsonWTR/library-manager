@@ -3,8 +3,7 @@ class BooksController < ApplicationController
 
   # GET /books
   def index
-    @books = Book.all
-
+    @books = Book.filter(params)
     render json: @books
   end
 
