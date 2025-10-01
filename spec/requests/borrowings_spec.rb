@@ -67,14 +67,14 @@ RSpec.describe "/borrowings", type: :request do
   # in order to pass any filters (e.g. authentication) defined in
   # BorrowingsController, or in your router and rack
   # middleware. Be sure to keep this updated too.
-  let(:valid_headers) {
+  let(:valid_member_headers) {
     auth_headers_for(member_user)
   }
 
   describe "GET /index" do
     it "renders a successful response" do
       Borrowing.create! valid_attributes
-      get borrowings_url, headers: valid_headers, as: :json
+      get borrowings_url, headers: valid_member_headers, as: :json
       expect(response).to be_successful
     end
   end
@@ -82,7 +82,7 @@ RSpec.describe "/borrowings", type: :request do
   describe "GET /show" do
     it "renders a successful response" do
       borrowing = Borrowing.create! valid_attributes
-      get borrowing_url(borrowing), headers: valid_headers, as: :json
+      get borrowing_url(borrowing), headers: valid_member_headers, as: :json
       expect(response).to be_successful
     end
   end
@@ -93,13 +93,13 @@ RSpec.describe "/borrowings", type: :request do
         it "creates a new Borrowing" do
           expect {
             post borrowings_url,
-                params: { borrowing: valid_attributes }, headers: valid_headers, as: :json
+                params: { borrowing: valid_attributes }, headers: valid_member_headers, as: :json
           }.to change(Borrowing, :count).by(1)
         end
 
         it "renders a JSON response with the new borrowing" do
           post borrowings_url,
-              params: { borrowing: valid_attributes }, headers: valid_headers, as: :json
+              params: { borrowing: valid_attributes }, headers: valid_member_headers, as: :json
           expect(response).to have_http_status(:created)
           expect(response.content_type).to match(a_string_including("application/json"))
         end
@@ -115,7 +115,7 @@ RSpec.describe "/borrowings", type: :request do
 
         it "renders a JSON response with errors for the new borrowing" do
           post borrowings_url,
-              params: { borrowing: invalid_attributes }, headers: valid_headers, as: :json
+              params: { borrowing: invalid_attributes }, headers: valid_member_headers, as: :json
           expect(response).to have_http_status(:unprocessable_entity)
           expect(response.content_type).to match(a_string_including("application/json"))
         end
@@ -134,7 +134,7 @@ RSpec.describe "/borrowings", type: :request do
       it "updates the requested borrowing" do
         borrowing = Borrowing.create! valid_attributes
         patch borrowing_url(borrowing),
-              params: { borrowing: new_attributes }, headers: valid_headers, as: :json
+              params: { borrowing: new_attributes }, headers: valid_member_headers, as: :json
         borrowing.reload
         expect(borrowing.book_id).to eq(new_attributes[:book_id])
       end
@@ -142,7 +142,7 @@ RSpec.describe "/borrowings", type: :request do
       it "renders a JSON response with the borrowing" do
         borrowing = Borrowing.create! valid_attributes
         patch borrowing_url(borrowing),
-              params: { borrowing: new_attributes }, headers: valid_headers, as: :json
+              params: { borrowing: new_attributes }, headers: valid_member_headers, as: :json
         expect(response).to have_http_status(:ok)
         expect(response.content_type).to match(a_string_including("application/json"))
       end
@@ -152,7 +152,7 @@ RSpec.describe "/borrowings", type: :request do
       it "renders a JSON response with errors for the borrowing" do
         borrowing = Borrowing.create! valid_attributes
         patch borrowing_url(borrowing),
-              params: { borrowing: invalid_attributes }, headers: valid_headers, as: :json
+              params: { borrowing: invalid_attributes }, headers: valid_member_headers, as: :json
         expect(response).to have_http_status(:unprocessable_entity)
         expect(response.content_type).to match(a_string_including("application/json"))
       end
@@ -163,7 +163,7 @@ RSpec.describe "/borrowings", type: :request do
     it "destroys the requested borrowing" do
       borrowing = Borrowing.create! valid_attributes
       expect {
-        delete borrowing_url(borrowing), headers: valid_headers, as: :json
+        delete borrowing_url(borrowing), headers: valid_member_headers, as: :json
       }.to change(Borrowing, :count).by(-1)
     end
   end
