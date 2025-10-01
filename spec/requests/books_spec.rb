@@ -262,11 +262,21 @@ RSpec.describe "/books", type: :request do
   end
 
   describe "DELETE /destroy" do
-    it "destroys the requested book" do
-      book = Book.create! valid_attributes
-      expect {
-        delete book_url(book), headers: valid_librarian_headers, as: :json
-      }.to change(Book, :count).by(-1)
+    context "as member" do
+      it "destroys the requested book" do
+        book = Book.create! valid_attributes
+        expect {
+          delete book_url(book), headers: valid_librarian_headers, as: :json
+        }.to change(Book, :count).by(-1)
+      end
+    end
+
+    context "as member" do
+      it "is forbidden" do
+        book = Book.create! valid_attributes
+        delete book_url(book), headers: valid_member_headers, as: :json
+        expect(response).to have_http_status(:forbidden)
+      end
     end
   end
 end
