@@ -8,8 +8,8 @@ class AuthenticationController < ApplicationController
     user = User.find_by(email: params[:email])
 
     if user&.authenticate(params[:password])
-      token = JsonWebToken.encode(user_id: user.id)
       user.update!(jti: SecureRandom.uuid)
+      token = JsonWebToken.encode(user_id: user.id, jti: user.jti)
 
       render json: {
         token: token,

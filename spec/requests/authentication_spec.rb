@@ -30,8 +30,14 @@ RSpec.describe "Authentication", type: :request do
         json = JSON.parse(response.body)
         decoded = JsonWebToken.decode(json["token"])
 
+        user.reload
+
         expect(decoded).to have_key("user_id")
         expect(decoded["user_id"]).to eq(user.id)
+
+        expect(decoded).to have_key("jti")
+        expect(decoded["jti"]).not_to be_nil
+        expect(decoded["jti"]).to eq(user.jti)
 
         expect(decoded).to have_key("exp")
       end
