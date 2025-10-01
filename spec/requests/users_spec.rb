@@ -20,7 +20,7 @@ RSpec.describe "/users", type: :request do
     {
       name: "Alice",
       email: "alice@example.com",
-      password_digest: "password123"
+      password: "password123"
     }
   end
 
@@ -28,7 +28,7 @@ RSpec.describe "/users", type: :request do
     {
       name: "", # missing name
       email: "invalid-email", # bad format
-      password_digest: nil # empty password
+      password: nil # empty password
     }
   end
 
@@ -94,16 +94,20 @@ RSpec.describe "/users", type: :request do
     context "with valid parameters" do
       let(:new_attributes) do
         {
-          password_digest: "password456"
+          name: "Joao",
+          password: "password456"
         }
       end
 
       it "updates the requested user" do
         user = User.create! valid_attributes
+        old_password_digest = user.password_digest
+
         patch user_url(user),
               params: { user: new_attributes }, headers: valid_headers, as: :json
         user.reload
-        expect(user.password_digest).to eq(new_attributes[:password_digest])
+        expect(user.name).to eq(new_attributes[:name])
+        expect(user.password_digest).not_to eq(old_password_digest)
       end
 
       it "renders a JSON response with the user" do
