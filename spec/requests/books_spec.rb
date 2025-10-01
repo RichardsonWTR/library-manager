@@ -47,26 +47,33 @@ RSpec.describe "/books", type: :request do
       @book3 = Book.create!(title: "Inferno", author: "Dan Brown", genre: "Thriller", isbn: "9780804172264", total_copies: 7)
     end
 
-    it "returns the found books matching the given title" do
-      get books_url, params: { title: "Angels & Demons" }, headers: valid_headers
+    filters = [
+      { attribute: :title, value: "Angels & Demons", expected_object: :@book2 }
+    ]
 
-      expect(response).to be_successful
-      expect(response.content_type).to match(a_string_including("application/json"))
+    filters.each do |filter|
+      it "returns the found books matching the given #{filter[:attribute]}" do
+        get books_url, params: { filter[:attribute] => filter[:value] }, headers: valid_headers
 
-      json = JSON.parse(response.body)
+        expect(response).to be_successful
+        expect(response.content_type).to match(a_string_including("application/json"))
 
-      expect(json).to eq([
-        {
-          "id" => @book2.id,
-          "title" => "Angels & Demons",
-          "author" => "Dan Brown",
-          "genre" => "Thriller",
-          "isbn" => "9780743493468",
-          "total_copies" => 10,
-          "created_at" => @book2.created_at.as_json,
-          "updated_at" => @book2.updated_at.as_json
-        }
-      ])
+        json = JSON.parse(response.body)
+        expected_book = instance_variable_get(filter[:expected_object])
+
+        expect(json).to eq([
+          {
+            "id" => expected_book.id,
+            "title" => expected_book.title,
+            "author" => expected_book.author,
+            "genre" => expected_book.genre,
+            "isbn" => expected_book.isbn,
+            "total_copies" => expected_book.total_copies,
+            "created_at" => expected_book.created_at.as_json,
+            "updated_at" => expected_book.updated_at.as_json
+          }
+        ])
+      end
     end
 
     it "returns an empty list if no book is found with the given title" do
