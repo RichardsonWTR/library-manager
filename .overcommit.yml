@@ -1,12 +1,12 @@
 PreCommit:
   RuboCop:
     enabled: true
-    command: ['bundle', 'exec', 'rubocop', '-f', 'github']
+    command: ['bash', '-c', 'cd backend && bundle exec rubocop -f github']
   Brakeman:
     enabled: true
-    command: ['bundle', 'exec', 'brakeman', '-q']
+    command: ['bash', '-c', 'cd backend && bundle exec brakeman -q']
 
 PrePush:
   RSpec:
     enabled: true
-    command: ['bundle', 'exec', 'rspec']
+    command: ['bash', '-c', 'cd backend && bundle exec rspec']
