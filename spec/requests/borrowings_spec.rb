@@ -92,14 +92,6 @@ RSpec.describe "/borrowings", type: :request do
       get borrowings_url, headers: valid_member_headers, as: :json
       expect(response).to be_successful
     end
-  end
-
-  describe "GET /show" do
-    it "renders a successful response" do
-      borrowing = Borrowing.create! valid_attributes
-      get borrowing_url(borrowing), headers: valid_member_headers, as: :json
-      expect(response).to be_successful
-    end
 
     it "renders all borrowings" do
       borrowing1 = Borrowing.create!(valid_attributes.merge(borrowed_at: 1.day.ago))
@@ -131,8 +123,16 @@ RSpec.describe "/borrowings", type: :request do
           "updated_at" => borrowing2.updated_at.as_json,
           "due_since" => nil
         }
-    ])
+      ])
+    end
   end
+
+  describe "GET /show" do
+    it "renders a successful response" do
+      borrowing = Borrowing.create! valid_attributes
+      get borrowing_url(borrowing), headers: valid_member_headers, as: :json
+      expect(response).to be_successful
+    end
   end
 
   describe "POST /create" do
