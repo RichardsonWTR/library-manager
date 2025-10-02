@@ -25,14 +25,14 @@ export default function Login() {
   };
 
   return (
-    <Container maxWidth="sm">
-      <Typography variant="h4" gutterBottom>
+    <Container maxWidth="xs">
+      <Typography variant="h5" sx={{ mt: 4, mb: 2 }}>
         Login
       </Typography>
       <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={handleSubmit}>
         {({ values, handleChange, handleBlur, touched, errors, isSubmitting }) => (
           <Form>
-            <Box mb={2}>
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
               <TextField
                 fullWidth
                 label="Email"
@@ -43,9 +43,7 @@ export default function Login() {
                 error={touched.email && Boolean(errors.email)}
                 helperText={touched.email && errors.email}
               />
-            </Box>
 
-            <Box mb={2}>
               <TextField
                 fullWidth
                 label="Password"
@@ -57,11 +55,11 @@ export default function Login() {
                 error={touched.password && Boolean(errors.password)}
                 helperText={touched.password && errors.password}
               />
-            </Box>
 
-            <Button type="submit" variant="contained" color="primary" disabled={isSubmitting}>
-              Login
-            </Button>
+              <Button type="submit" variant="contained" disabled={isSubmitting}>
+                Login
+              </Button>
+            </Box>
           </Form>
         )}
       </Formik>
