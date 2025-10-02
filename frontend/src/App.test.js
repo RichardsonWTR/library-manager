@@ -7,7 +7,7 @@ test("navigates to Register page", async () => {
   render(
     <MemoryRouter initialEntries={["/"]}>
       <App />
-    </MemoryRouter>
+    </MemoryRouter>,
   );
 
   await userEvent.click(screen.getByText(/register/i));
