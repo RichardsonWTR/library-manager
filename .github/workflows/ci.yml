@@ -9,29 +9,23 @@ jobs:
   scan_ruby:
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: backend
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
+        working-directory: backend
         with:
           ruby-version: .ruby-version
           bundler-cache: true
 
       - name: Scan for common Rails security vulnerabilities using static analysis
+        working-directory: backend
         run: bin/brakeman --no-pager
 
   lint:
     runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: backend
 
     steps:
       - name: Checkout code
@@ -39,19 +33,19 @@ jobs:
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
+        working-directory: backend
         with:
           ruby-version: .ruby-version
           bundler-cache: true
 
       - name: Lint code for consistent style
+        working-directory: backend
         run: bin/rubocop -f github
 
   test:
     runs-on: ubuntu-latest
 
     defaults:
-      run:
-        working-directory: backend
 
     # services:
     #  redis:
@@ -68,19 +62,23 @@ jobs:
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
+        working-directory: backend
         with:
           ruby-version: .ruby-version
           bundler-cache: true
 
       - name: Install dependencies
+        working-directory: backend
         run: bundle install --jobs 4 --retry 3
 
       - name: Set up database
+        working-directory: backend
         run: |
           bin/rails db:create
           bin/rails db:migrate
 
       - name: Run RSpec tests
+        working-directory: backend
         env:
           RAILS_ENV: test
         run: bundle exec rspec --format documentation
