@@ -71,6 +71,6 @@ const Register = () => {
             </Formik>
         </Container>
     );
-}
+};
 
-export default Register
+export default Register;
