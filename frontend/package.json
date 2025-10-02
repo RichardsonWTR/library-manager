@@ -48,5 +48,9 @@
     "transformIgnorePatterns": [
       "/node_modules/(?!axios)/"
     ]
+  },
+  "engines": {
+    "node": ">=22.18 <23",
+    "npm": ">=10.9 <11"
   }
 }
