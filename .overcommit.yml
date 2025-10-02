@@ -5,8 +5,24 @@ PreCommit:
   Brakeman:
     enabled: true
     command: ['bash', '-c', 'cd backend && bundle exec brakeman -q']
+  EsLint:
+    enabled: true
+    required_executable: 'npm'
+    command: ['bash', '-c', 'cd frontend && npm run lint']
+    include: ['frontend/**/*.js', 'frontend/**/*.jsx', 'frontend/**/*.ts', 'frontend/**/*.tsx']
+    exclude:
+      - 'frontend/node_modules/**/*'
 
 PrePush:
   RSpec:
     enabled: true
     command: ['bash', '-c', 'cd backend && bundle exec rspec']
+  FrontendTests:
+    enabled: true
+    description: "Run frontend tests before pushing"
+    type: custom
+    required_executable: 'npm'
+    command: ['bash', '-c', 'cd frontend && npm test -- --watchAll=false --ci']
+    include: ['frontend/**/*']
+    exclude:
+      - 'frontend/node_modules/**/*'
