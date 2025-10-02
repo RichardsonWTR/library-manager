@@ -111,7 +111,7 @@ RSpec.describe "/borrowings", type: :request do
           "returned_at" => borrowing1.returned_at,
           "created_at" => borrowing1.created_at.as_json,
           "updated_at" => borrowing1.updated_at.as_json,
-          "due_since" => (borrowing1.borrowed_at + 2.weeks).as_json
+          "due_after" => (borrowing1.borrowed_at + 2.weeks).as_json
         },
         {
           "id" => borrowing2.id,
@@ -121,7 +121,7 @@ RSpec.describe "/borrowings", type: :request do
           "returned_at" => borrowing2.returned_at.as_json,
           "created_at" => borrowing2.created_at.as_json,
           "updated_at" => borrowing2.updated_at.as_json,
-          "due_since" => nil
+          "due_after" => nil
         }
       ])
     end
@@ -147,7 +147,7 @@ RSpec.describe "/borrowings", type: :request do
         "returned_at" => borrowing.returned_at,
         "created_at" => borrowing.created_at.as_json,
         "updated_at" => borrowing.updated_at.as_json,
-        "due_since" => borrowing.due_since.as_json
+        "due_after" => borrowing.due_after.as_json
       })
     end
   end

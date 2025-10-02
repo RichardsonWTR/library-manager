@@ -8,12 +8,12 @@ class BorrowingsController < ApplicationController
   def index
     @borrowings = Borrowing.all
 
-    render json: @borrowings.map { |b| borrowing_with_due_since_as_json(b) }
+    render json: @borrowings.map { |b| borrowing_with_due_after_as_json(b) }
   end
 
   # GET /borrowings/1
   def show
-    render json: borrowing_with_due_since_as_json(@borrowing)
+    render json: borrowing_with_due_after_as_json(@borrowing)
   end
 
   # POST /borrowings
@@ -58,7 +58,7 @@ class BorrowingsController < ApplicationController
     end
 
     # Injecting due date on the response
-    def borrowing_with_due_since_as_json(borrowing)
-      borrowing.as_json.merge("due_since" => borrowing.due_since)
+    def borrowing_with_due_after_as_json(borrowing)
+      borrowing.as_json.merge("due_after" => borrowing.due_after)
     end
 end
