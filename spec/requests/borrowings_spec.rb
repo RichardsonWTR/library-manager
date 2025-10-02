@@ -92,6 +92,39 @@ RSpec.describe "/borrowings", type: :request do
       get borrowings_url, headers: valid_member_headers, as: :json
       expect(response).to be_successful
     end
+
+    it "renders all borrowings" do
+      borrowing1 = Borrowing.create!(valid_attributes.merge(borrowed_at: 1.day.ago))
+      borrowing2 = Borrowing.create!(valid_attributes.merge(book: book2, borrowed_at: 3.days.ago, returned_at: 1.day.ago))
+
+      get borrowings_url, headers: valid_member_headers, as: :json
+
+      expect(response).to have_http_status(:ok)
+      json = JSON.parse(response.body)
+
+      expect(json).to eq([
+        {
+          "id" => borrowing1.id,
+          "user_id" => borrowing1.user_id,
+          "book_id" => borrowing1.book_id,
+          "borrowed_at" => borrowing1.borrowed_at.as_json,
+          "returned_at" => borrowing1.returned_at,
+          "created_at" => borrowing1.created_at.as_json,
+          "updated_at" => borrowing1.updated_at.as_json,
+          "due_after" => (borrowing1.borrowed_at + 2.weeks).as_json
+        },
+        {
+          "id" => borrowing2.id,
+          "user_id" => borrowing2.user_id,
+          "book_id" => borrowing2.book_id,
+          "borrowed_at" => borrowing2.borrowed_at.as_json,
+          "returned_at" => borrowing2.returned_at.as_json,
+          "created_at" => borrowing2.created_at.as_json,
+          "updated_at" => borrowing2.updated_at.as_json,
+          "due_after" => nil
+        }
+      ])
+    end
   end
 
   describe "GET /show" do
@@ -99,6 +132,23 @@ RSpec.describe "/borrowings", type: :request do
       borrowing = Borrowing.create! valid_attributes
       get borrowing_url(borrowing), headers: valid_member_headers, as: :json
       expect(response).to be_successful
+    end
+
+    it "renders the borrow entity" do
+      borrowing = Borrowing.create! valid_attributes
+      get borrowing_url(borrowing), headers: valid_member_headers, as: :json
+
+      json = JSON.parse(response.body)
+      expect(json).to eq({
+        "id" => borrowing.id,
+        "user_id" => borrowing.user_id,
+        "book_id" => borrowing.book_id,
+        "borrowed_at" => borrowing.borrowed_at.as_json,
+        "returned_at" => borrowing.returned_at,
+        "created_at" => borrowing.created_at.as_json,
+        "updated_at" => borrowing.updated_at.as_json,
+        "due_after" => borrowing.due_after.as_json
+      })
     end
   end
 
