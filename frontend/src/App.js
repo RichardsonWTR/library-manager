@@ -1,21 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+// App.js
+import { Routes, Route, Link } from "react-router-dom";
+import Register from "./pages/Register";
+import "./App.css";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+    <nav>
+      <Link to="/">Home</Link>
+      <Link to="/register">Register</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<div />} />
+        <Route path="/register" element={<Register />} />
+      </Routes>
+    </>
   );
 }
 
