@@ -65,6 +65,16 @@ RSpec.describe "/users", type: :request do
         }.to change(User, :count).by(1)
       end
 
+      it "creates a new librarian User" do
+        expect {
+          post users_url,
+               params: { user: valid_attributes.merge(role: :librarian) }, headers: valid_headers, as: :json
+        }.to change(User, :count).by(1)
+
+        user = User.first
+        expect(user.role).to eq("librarian")
+      end
+
       it "renders a JSON response with the new user" do
         post users_url,
              params: { user: valid_attributes }, headers: valid_headers, as: :json
