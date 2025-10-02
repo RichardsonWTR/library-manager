@@ -6,9 +6,9 @@ import "./App.css";
 function App() {
   return (
     <>
-    <nav>
-      <Link to="/">Home</Link>
-      <Link to="/register">Register</Link>
+      <nav>
+        <Link to="/">Home</Link>
+        <Link to="/register">Register</Link>
       </nav>
       <Routes>
         <Route path="/" element={<div />} />
