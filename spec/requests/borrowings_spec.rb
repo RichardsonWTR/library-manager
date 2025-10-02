@@ -133,6 +133,22 @@ RSpec.describe "/borrowings", type: :request do
       get borrowing_url(borrowing), headers: valid_member_headers, as: :json
       expect(response).to be_successful
     end
+
+    it "renders the borrow entity" do
+      borrowing = Borrowing.create! valid_attributes
+      get borrowing_url(borrowing), headers: valid_member_headers, as: :json
+
+      json = JSON.parse(response.body)
+      expect(json).to eq({
+        "id" => borrowing.id,
+        "user_id" => borrowing.user_id,
+        "book_id" => borrowing.book_id,
+        "borrowed_at" => borrowing.borrowed_at.as_json,
+        "returned_at" => borrowing.returned_at,
+        "created_at" => borrowing.created_at.as_json,
+        "updated_at" => borrowing.updated_at.as_json
+      })
+    end
   end
 
   describe "POST /create" do
