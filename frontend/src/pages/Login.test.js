@@ -1,6 +1,7 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import Login from "./Login";
+import { MemoryRouter } from "react-router-dom";
 import axios from "axios";
 
 jest.mock("axios");
@@ -27,7 +28,6 @@ describe("Login Component", () => {
 
   test("calls axios.post on valid form submission", async () => {
     axios.post.mockResolvedValue({ data: { token: "dummy-jwt" } });
-    window.alert = jest.fn();
 
     render(<Login />);
 
@@ -45,7 +45,6 @@ describe("Login Component", () => {
         email: "user@example.com",
         password: "password123",
       });
-      expect(window.alert).toHaveBeenCalledWith("Login successful!");
     });
   });
 
@@ -87,6 +86,27 @@ describe("Login Component", () => {
 
     await waitFor(() => {
       expect(localStorage.getItem("token")).toBe("fake-jwt-token");
+    });
+  });
+
+  test("saves user info after successful login", async () => {
+    const mockedUser = { id: 1, name: "Alice", email: "alice@example.com" };
+    const mockedToken = "fake-jwt-token";
+
+    axios.post.mockResolvedValue({ data: { token: mockedToken, user: mockedUser } });
+
+    render(
+      <MemoryRouter>
+        <Login />
+      </MemoryRouter>,
+    );
+
+    fireEvent.change(screen.getByLabelText(/email/i), { target: { value: "alice@example.com" } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: "password123" } });
+    fireEvent.click(screen.getByRole("button", { name: /login/i }));
+
+    await waitFor(() => {
+      expect(JSON.parse(localStorage.getItem("user"))).toEqual(mockedUser);
     });
   });
 });

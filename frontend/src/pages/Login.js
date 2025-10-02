@@ -17,8 +17,10 @@ export default function Login() {
     try {
       const response = await axios.post("http://localhost:5000/login", values);
       const token = response.data.token;
+      const user = response.data.user;
+
       localStorage.setItem("token", token);
-      alert("Login successful!");
+      localStorage.setItem("user", JSON.stringify(user));
     } catch (error) {
       alert("Login failed!");
     } finally {
