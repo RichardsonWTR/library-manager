@@ -1,6 +1,7 @@
 // App.js
 import { Routes, Route, Link } from "react-router-dom";
 import Register from "./pages/Register";
+import Login from "./pages/Login";
 import "./App.css";
 
 function App() {
@@ -9,10 +10,12 @@ function App() {
       <nav>
         <Link to="/">Home</Link>
         <Link to="/register">Register</Link>
+        <Link to="/Login">Login</Link>
       </nav>
       <Routes>
         <Route path="/" element={<div />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
       </Routes>
     </>
   );
