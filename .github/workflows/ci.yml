@@ -15,9 +15,8 @@ jobs:
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
-        working-directory: backend
         with:
-          ruby-version: .ruby-version
+          ruby-version: 3.4.6
           bundler-cache: true
 
       - name: Scan for common Rails security vulnerabilities using static analysis
@@ -33,9 +32,8 @@ jobs:
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
-        working-directory: backend
         with:
-          ruby-version: .ruby-version
+          ruby-version: 3.4.6
           bundler-cache: true
 
       - name: Lint code for consistent style
@@ -44,8 +42,6 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-
-    defaults:
 
     # services:
     #  redis:
@@ -62,9 +58,8 @@ jobs:
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
-        working-directory: backend
         with:
-          ruby-version: .ruby-version
+          ruby-version: 3.4.6
           bundler-cache: true
 
       - name: Install dependencies
