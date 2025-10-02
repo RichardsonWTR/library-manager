@@ -68,4 +68,25 @@ describe("Login Component", () => {
       expect(window.alert).toHaveBeenCalledWith("Login failed!");
     });
   });
+
+  test("saves JWT to localStorage after successful login", async () => {
+    axios.post.mockResolvedValue({
+      data: { token: "fake-jwt-token" },
+    });
+
+    render(<Login />);
+
+    fireEvent.change(screen.getByLabelText(/email/i), {
+      target: { value: "alice@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText(/password/i), {
+      target: { value: "password123" },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /login/i }));
+
+    await waitFor(() => {
+      expect(localStorage.getItem("token")).toBe("fake-jwt-token");
+    });
+  });
 });

@@ -15,7 +15,9 @@ export default function Login() {
 
   const handleSubmit = async (values, { setSubmitting }) => {
     try {
-      await axios.post("http://localhost:5000/login", values);
+      const response = await axios.post("http://localhost:5000/login", values);
+      const token = response.data.token;
+      localStorage.setItem("token", token);
       alert("Login successful!");
     } catch (error) {
       alert("Login failed!");
