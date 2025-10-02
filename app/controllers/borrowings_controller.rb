@@ -13,7 +13,7 @@ class BorrowingsController < ApplicationController
 
   # GET /borrowings/1
   def show
-    render json: @borrowing
+    render json: borrowing_with_due_since_as_json(@borrowing)
   end
 
   # POST /borrowings
