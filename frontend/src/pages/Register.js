@@ -17,6 +17,15 @@ const Register = () => {
                     email: Yup.string().email("Invalid email").required("Required"),
                     password: Yup.string().min(6, "Must be at least 6 characters").required("Required"),
                 })}
+                onSubmit={async (values, { setSubmitting }) => {
+                    try {
+                        await axios.post("http://localhost:5000/users", { user: values });
+                        alert("User registered successfully!");
+                    } catch (err) {
+                        alert("Registration failed!");
+                    }
+                    setSubmitting(false);
+                }}
             >
                 {({ values, errors, touched, handleChange, handleBlur, isSubmitting }) => (
                     <Form>
