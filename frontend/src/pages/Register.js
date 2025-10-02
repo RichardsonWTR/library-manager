@@ -11,10 +11,11 @@ const Register = () => {
         Create an Account
       </Typography>
       <Formik
-        initialValues={{ name: "", email: "", password: "" }}
+        initialValues={{ name: "", email: "", password: "", role: "member" }}
         validationSchema={Yup.object({
           name: Yup.string().required("Required"),
           email: Yup.string().email("Invalid email").required("Required"),
+          role: Yup.string().oneOf(["member", "librarian"], "Invalid role").required("Role is required"),
           password: Yup.string().min(6, "Must be at least 6 characters").required("Required"),
         })}
         onSubmit={async (values, { setSubmitting }) => {
@@ -62,6 +63,26 @@ const Register = () => {
                 helperText={touched.password && errors.password}
                 fullWidth
               />
+              <TextField
+                select
+                fullWidth
+                name="role"
+                label="Role"
+                value={values.role}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={touched.role && Boolean(errors.role)}
+                helperText={touched.role && errors.role}
+                slotProps={{
+                  select: {
+                    native: true,
+                  },
+                }}
+              >
+                <option value="">Select role</option>
+                <option value="member">Member</option>
+                <option value="librarian">Librarian</option>
+              </TextField>
               <Button type="submit" variant="contained" disabled={isSubmitting}>
                 Register
               </Button>

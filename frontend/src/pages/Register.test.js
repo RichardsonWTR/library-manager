@@ -30,6 +30,7 @@ describe("Register Component", () => {
     fireEvent.change(screen.getByLabelText(/name/i), { target: { value: "Alice" } });
     fireEvent.change(screen.getByLabelText(/email/i), { target: { value: "alice@example.com" } });
     fireEvent.change(screen.getByLabelText(/password/i), { target: { value: "password123" } });
+    fireEvent.change(screen.getByLabelText(/role/i), { target: { value: "librarian" } });
 
     fireEvent.click(screen.getByRole("button", { name: /register/i }));
 
@@ -39,6 +40,7 @@ describe("Register Component", () => {
           name: "Alice",
           email: "alice@example.com",
           password: "password123",
+          role: "librarian",
         },
       });
     });
