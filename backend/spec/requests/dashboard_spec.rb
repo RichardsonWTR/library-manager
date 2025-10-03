@@ -52,6 +52,16 @@ RSpec.describe "Dashboard API", type: :request do
     )
   end
 
+  let!(:book_due_today) do
+    Book.create!(
+      title: "Agile Development",
+      author: "Kent Beck",
+      genre: "Software Engineering",
+      isbn: "9780321200686",
+      total_copies: 4
+    )
+  end
+
   let!(:borrowing1) do
     Borrowing.create!(
       user: member_user,
@@ -76,6 +86,14 @@ RSpec.describe "Dashboard API", type: :request do
       returned_at: nil
     ) # borrowed recently
   end
+  let!(:borrowing4) do
+    Borrowing.create!(
+      user: member_user,
+      book: book_due_today,
+      borrowed_at: 14.days.ago,
+      returned_at: nil
+    ) # due today
+  end
 
   let(:valid_librarian_headers) {
     auth_headers_for(librarian_user)
@@ -96,12 +114,46 @@ RSpec.describe "Dashboard API", type: :request do
         expected_json = {
           "total_books" => Book.count,
           "total_borrowed" => Borrowing.where(returned_at: nil).count,
-          "books_due_today" => 1,
+          "books_due_today_count" => 2,
           "members_with_overdue" => [
             {
               "id" => member_user.id,
               "name" => member_user.name,
-              "email" => member_user.email
+              "email" => member_user.email,
+              "book" => {
+                "id" => book1.id,
+                "title" => book1.title
+              }
+            },
+            {
+              "id" => member_user.id,
+              "name" => member_user.name,
+              "email" => member_user.email,
+              "book" => {
+                "id" => book2.id,
+                "title" => book2.title
+              }
+            },
+            {
+              "id" => member_user.id,
+              "name" => member_user.name,
+              "email" => member_user.email,
+              "book" => {
+                "id" => book_due_today.id,
+                "title" => book_due_today.title
+              }
+            }
+          ],
+          "books_due_today" => [
+            {
+              "id" => book2.id,
+              "title" => book2.title,
+              "author" => book2.author
+            },
+            {
+              "id" => book_due_today.id,
+              "title" => book_due_today.title,
+              "author" => book_due_today.author
             }
           ]
         }
