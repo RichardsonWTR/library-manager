@@ -1,24 +1,18 @@
-# README
+# README - Library Manager Backend
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
 
-Things you may want to cover:
+Set the Ruby version following the `.ruby-version` file. 
 
-* Ruby version
+Install the dependencies, configure, seed the database: 
 
-* System dependencies
+```sh
+bundle 
+bin/rails db:drop db:create db:migrate db:seed
+```
 
-* Configuration
+Then, start the application
+```sh
+rails s -p 5000
+```
 
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Check the credentials to login in the seed file, located in `db/seeds.rb`
