@@ -68,11 +68,6 @@ class DashboardController < ApplicationController
       end
 
       {
-        user: {
-          id: current_user.id,
-          name: current_user.name,
-          email: current_user.email
-        },
         borrowed_books: borrowed_books
       }
     end
