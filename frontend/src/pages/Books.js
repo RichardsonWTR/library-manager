@@ -34,7 +34,7 @@ export default function Books() {
     };
 
     fetchBooks();
-  }, []);
+  }, [token]);
 
   const handleBorrow = async (bookId) => {
     const user = JSON.parse(localStorage.getItem("user"));
