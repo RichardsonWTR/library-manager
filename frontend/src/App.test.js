@@ -84,3 +84,14 @@ test("navigates to Login page", async () => {
   await userEvent.click(screen.getByText(/login/i));
   expect(await screen.findByRole("heading", { name: /Login/i })).toBeInTheDocument();
 });
+
+test("navigates to books page", async () => {
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <App />
+    </MemoryRouter>,
+  );
+
+  await userEvent.click(screen.getByText(/books/i));
+  expect(await screen.findByRole("heading", { name: /books/i })).toBeInTheDocument();
+});
