@@ -5,6 +5,7 @@ Rails.application.routes.draw do
 
   post "login", to: "authentication#login"
   delete "logout", to: "authentication#logout"
+  get "dashboard", to: "dashboard#show"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
