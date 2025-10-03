@@ -29,6 +29,18 @@ test("hides the login link when user is logged in", () => {
   expect(screen.queryByText(/login/i)).not.toBeInTheDocument();
 });
 
+test("shows a welcome message when user is logged in", () => {
+  localStorage.setItem("user", JSON.stringify({ id: 1, name: "Alice", email: "alice@example.com" }));
+
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <App />
+    </MemoryRouter>,
+  );
+
+  expect(screen.getByRole("heading", { level: 3, name: /welcome, alice!/i })).toBeInTheDocument();
+});
+
 test("navigates to Register page", async () => {
   render(
     <MemoryRouter initialEntries={["/"]}>

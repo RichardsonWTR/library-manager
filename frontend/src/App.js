@@ -14,6 +14,7 @@ function App() {
         <Link to="/register">Register</Link>
         {!user && <Link to="/login">Login</Link>}
       </nav>
+      <main>{user && <h3>Welcome, {user.name}!</h3>}</main>
       <Routes>
         <Route path="/" element={<div />} />
         <Route path="/register" element={<Register />} />
