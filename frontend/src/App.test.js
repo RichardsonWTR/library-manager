@@ -157,3 +157,14 @@ test("navigates to books page", async () => {
   await userEvent.click(screen.getByText(/books/i));
   expect(await screen.findByRole("heading", { name: /books/i })).toBeInTheDocument();
 });
+
+test("navigates to Dashboard page", async () => {
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <App />
+    </MemoryRouter>,
+  );
+
+  await userEvent.click(screen.getByText(/Dashboard/i));
+  expect(await screen.findByRole("heading", { name: /Dashboard/i })).toBeInTheDocument();
+});
