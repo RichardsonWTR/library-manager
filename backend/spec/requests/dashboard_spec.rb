@@ -162,7 +162,50 @@ RSpec.describe "Dashboard API", type: :request do
     end
 
     context "as non-librarian" do
-      xit "returns dashboard data" do
+      it "returns dashboard data" do
+        get "/dashboard", headers: valid_member_headers
+
+        expect(response).to have_http_status(:ok)
+        json = JSON.parse(response.body)
+
+        expected_json = {
+          "user" => {
+            "id" => member_user.id,
+            "name" => member_user.name,
+            "email" => member_user.email
+          },
+          "borrowed_books" => [
+            {
+              "id" => book1.id,
+              "title" => book1.title,
+              "author" => book1.author,
+              "borrowed_at" => borrowing1.borrowed_at.as_json,
+              "due_date" => (borrowing1.borrowed_at + 14.days).as_json,
+              "returned_at" => nil,
+              "overdue" => true
+            },
+            {
+              "id" => book2.id,
+              "title" => book2.title,
+              "author" => book2.author,
+              "borrowed_at" => borrowing2.borrowed_at.as_json,
+              "due_date" => (borrowing2.borrowed_at + 14.days).as_json,
+              "returned_at" => nil,
+              "overdue" => false
+            },
+            {
+              "id" => book_due_today.id,
+              "title" => book_due_today.title,
+              "author" => book_due_today.author,
+              "borrowed_at" => borrowing4.borrowed_at.as_json,
+              "due_date" => (borrowing4.borrowed_at + 14.days).as_json,
+              "returned_at" => nil,
+              "overdue" => false
+            }
+          ]
+        }
+
+        expect(json).to eq(expected_json)
       end
     end
   end
