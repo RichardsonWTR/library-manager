@@ -3,6 +3,7 @@ import { Routes, Route, Link } from "react-router-dom";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Books from "./pages/Books";
+import BookFormPage from "./pages/BookFormPage";
 import "./App.css";
 
 function App() {
@@ -26,6 +27,8 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/books" element={<Books />} />
+        <Route path="/books/new" element={<BookFormPage />} />
+        <Route path="/books/:id" element={<BookFormPage />} />
       </Routes>
     </>
   );
