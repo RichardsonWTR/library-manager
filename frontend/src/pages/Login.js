@@ -1,11 +1,14 @@
 // src/pages/Login.js
 import React from "react";
+import { useNavigate } from "react-router";
 import { Container, TextField, Button, Typography, Box } from "@mui/material";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
 
 export default function Login() {
+  const navigate = useNavigate();
+
   const initialValues = { email: "", password: "" };
 
   const validationSchema = Yup.object({
@@ -21,6 +24,7 @@ export default function Login() {
 
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));
+      navigate("/");
     } catch (error) {
       alert("Login failed!");
     } finally {
