@@ -5,6 +5,7 @@ import Login from "./pages/Login";
 import Books from "./pages/Books";
 import Borrowings from "./pages/Borrowings";
 import BookFormPage from "./pages/BookFormPage";
+import DashboardPage from "./pages/DashboardPage";
 import axios from "axios";
 import "./App.css";
 
@@ -37,6 +38,7 @@ function App() {
         )}
         <Link to="/books">Books</Link>
         <Link to="/borrowings">Borrowings</Link>
+        <Link to="/dashboard">Dashboard</Link>
         {user && (
           <a href="#" onClick={handleLogout}>
             Logout
@@ -52,6 +54,7 @@ function App() {
         <Route path="/books/new" element={<BookFormPage />} />
         <Route path="/books/:id" element={<BookFormPage />} />
         <Route path="/borrowings" element={<Borrowings />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
       </Routes>
     </>
   );

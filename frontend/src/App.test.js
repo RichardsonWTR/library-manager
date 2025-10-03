@@ -11,6 +11,14 @@ jest.mock(
       return <h1>Books</h1>;
     },
 );
+jest.mock(
+  "./pages/DashboardPage",
+  () =>
+    function DashboardPageMock() {
+      return <h1>Dashboard</h1>;
+    },
+);
+
 jest.mock("axios");
 
 beforeEach(() => {
@@ -156,4 +164,15 @@ test("navigates to books page", async () => {
 
   await userEvent.click(screen.getByText(/books/i));
   expect(await screen.findByRole("heading", { name: /books/i })).toBeInTheDocument();
+});
+
+xtest("navigates to Dashboard page", async () => {
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <App />
+    </MemoryRouter>,
+  );
+
+  await userEvent.click(screen.getByText(/Dashboard/i));
+  expect(await screen.findByRole("heading", { name: /Dashboard/i })).toBeInTheDocument();
 });
