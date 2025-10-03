@@ -10,6 +10,7 @@ describe("DashboardPage (member view)", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     localStorage.setItem("token", "fake-jwt-token");
+    localStorage.setItem("user", JSON.stringify({ id: 1, name: "Alice", email: "alice@example.com", role: "member" }));
   });
 
   it("renders the dashboard heading and DataGrid placeholder", async () => {
