@@ -169,11 +169,6 @@ RSpec.describe "Dashboard API", type: :request do
         json = JSON.parse(response.body)
 
         expected_json = {
-          "user" => {
-            "id" => member_user.id,
-            "name" => member_user.name,
-            "email" => member_user.email
-          },
           "borrowed_books" => [
             {
               "id" => book1.id,
