@@ -3,6 +3,10 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import App from "./App";
 
+beforeEach(() => {
+  localStorage.clear();
+});
+
 test("shows login link when user is not logged in", () => {
   render(
     <MemoryRouter>
@@ -11,6 +15,18 @@ test("shows login link when user is not logged in", () => {
   );
 
   expect(screen.getByText(/login/i)).toBeInTheDocument();
+});
+
+test("hides the login link when user is logged in", () => {
+  localStorage.setItem("user", JSON.stringify({ id: 1, name: "Alice", email: "alice@example.com" }));
+
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <App />
+    </MemoryRouter>,
+  );
+
+  expect(screen.queryByText(/login/i)).not.toBeInTheDocument();
 });
 
 test("navigates to Register page", async () => {

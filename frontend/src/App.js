@@ -5,12 +5,14 @@ import Login from "./pages/Login";
 import "./App.css";
 
 function App() {
+  const user = JSON.parse(localStorage.getItem("user"));
+
   return (
     <>
       <nav>
         <Link to="/">Home</Link>
         <Link to="/register">Register</Link>
-        <Link to="/Login">Login</Link>
+        {!user && <Link to="/login">Login</Link>}
       </nav>
       <Routes>
         <Route path="/" element={<div />} />
