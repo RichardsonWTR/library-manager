@@ -22,6 +22,7 @@ RSpec.describe "Authentication", type: :request do
         expect(json["token"]).to be_present
         expect(json["user"]["id"]).to eq(user.id)
         expect(json["user"]["email"]).to eq(user.email)
+        expect(json["user"]["role"]).to eq(user.role)
       end
 
        it "returns a JWT token with the correct attributes" do
