@@ -51,22 +51,39 @@ books.each do |book_data|
   Book.create!(book_data)
 end
 
-# -------------------
-# Borrowings (30 random, unique [user_id, book_id])
-# -------------------
-borrowings = []
+users = User.all.to_a
+books = Book.all.to_a
+borrowed_pairs = Set.new
 
-users_ids = (1..7).to_a
-book_ids = (1..20).to_a.shuffle
+30.times do
+  user = users.sample
+  book = books.sample
+  next if not book.available?
 
-users_ids.each_with_index do |user_id, i|
-  borrowed_at = rand(1..20).days.ago
-  returned_at = [ nil, borrowed_at + rand(1..10).days ].sample
-  borrowings << { id: i + 1, user_id: user_id, book_id: book_ids[i], borrowed_at: borrowed_at, returned_at: returned_at }
+  # skip if this pair already exists
+  next if borrowed_pairs.include?([ user.id, book.id ])
+  borrowed_pairs << [ user.id, book.id ]
+
+  borrowed_at = rand(60.days.ago.to_time..Time.current)
+
+  # Return rules:
+  # - 40% returned within 2 weeks
+  # - 30% still borrowed (pending, maybe overdue if > 2 weeks ago)
+  # - 30% returned late
+  returned_at =
+    if rand < 0.4
+      rand(borrowed_at..(borrowed_at + 14.days))
+    elsif rand < 0.7
+      nil # still borrowed
+    else
+      rand((borrowed_at + 15.days)..Time.current) rescue nil
+    end
+
+  Borrowing.create!(
+    user: user,
+    book: book,
+    borrowed_at: borrowed_at,
+    returned_at: returned_at
+  )
 end
-
-borrowings.each do |borrowing_data|
-  Borrowing.create!(borrowing_data)
-end
-
 puts "Seed data created successfully!"
