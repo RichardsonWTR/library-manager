@@ -11,8 +11,12 @@ function App() {
     <>
       <nav>
         <Link to="/">Home</Link>
-        <Link to="/register">Register</Link>
-        {!user && <Link to="/login">Login</Link>}
+        {!user && (
+          <>
+            <Link to="/register">Register</Link>
+            <Link to="/login">Login</Link>
+          </>
+        )}
       </nav>
       <main>{user && <h3>Welcome, {user.name}!</h3>}</main>
       <Routes>

@@ -29,6 +29,28 @@ test("hides the login link when user is logged in", () => {
   expect(screen.queryByText(/login/i)).not.toBeInTheDocument();
 });
 
+test("shows register link when user is not logged in", () => {
+  render(
+    <MemoryRouter>
+      <App />
+    </MemoryRouter>,
+  );
+
+  expect(screen.getByText(/register/i)).toBeInTheDocument();
+});
+
+test("hides the register link when user is logged in", () => {
+  localStorage.setItem("user", JSON.stringify({ id: 1, name: "Alice", email: "alice@example.com" }));
+
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <App />
+    </MemoryRouter>,
+  );
+
+  expect(screen.queryByText(/register/i)).not.toBeInTheDocument();
+});
+
 test("shows a welcome message when user is logged in", () => {
   localStorage.setItem("user", JSON.stringify({ id: 1, name: "Alice", email: "alice@example.com" }));
 
