@@ -1,9 +1,14 @@
 import React from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import axios from "axios";
 import Books from "./Books";
 
 jest.mock("axios");
+
+afterEach(() => {
+  // Restore real timers after each test to prevent leakage
+  jest.useRealTimers();
+});
 
 describe("Books Page", () => {
   const mockBooks = [
@@ -33,7 +38,7 @@ describe("Books Page", () => {
     axios.get.mockResolvedValue({ data: mockBooks });
   });
 
-  xit("renders the heading", async () => {
+  it("renders the heading", async () => {
     render(<Books />);
     expect(await screen.findByText(/Books/i)).toBeInTheDocument();
   });
@@ -54,5 +59,34 @@ describe("Books Page", () => {
       await expect(screen.findByText(book.isbn)).resolves.toBeInTheDocument();
       await expect(screen.findAllByText(book.total_copies.toString())).resolves.not.toHaveLength(0);
     }
+  });
+
+  it("calls /borrowings and shows success alert", async () => {
+    axios.get.mockResolvedValue({ data: mockBooks });
+    localStorage.setItem("user", JSON.stringify({ id: 42, name: "Bob Smith", email: "bob@example.com" }));
+    localStorage.setItem("token", "some token");
+    const date = new Date("2023-05-14");
+    jest.useFakeTimers().setSystemTime(date);
+    window.alert = jest.fn();
+
+    render(<Books />);
+
+    // wait for data grid to load
+    await waitFor(() => screen.getByText("Angels & Demons"));
+
+    fireEvent.click(screen.getAllByText(/Borrow/i)[1]);
+
+    await waitFor(() => {
+      expect(axios.post).toHaveBeenCalledWith(
+        "http://localhost:5000/borrowings",
+        {
+          book_id: 2,
+          user_id: 42,
+          borrowed_at: 1684022400050,
+        },
+        { headers: { Authorization: "Bearer some token" } },
+      );
+      expect(window.alert).toHaveBeenCalledWith("Book borrowed successfully!");
+    });
   });
 });
