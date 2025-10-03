@@ -156,6 +156,8 @@ test("navigates to Login page", async () => {
 });
 
 test("navigates to books page", async () => {
+  localStorage.setItem("user", JSON.stringify({ id: 1, name: "Alice", email: "alice@example.com", role: "librarian" }));
+
   render(
     <MemoryRouter initialEntries={["/"]}>
       <App />

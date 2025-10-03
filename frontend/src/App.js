@@ -29,20 +29,23 @@ function App() {
   return (
     <>
       <nav>
-        <Link to="/">Home</Link>
         {!user && (
           <>
             <Link to="/register">Register</Link>
             <Link to="/login">Login</Link>
           </>
         )}
-        <Link to="/books">Books</Link>
-        <Link to="/borrowings">Borrowings</Link>
-        <Link to="/dashboard">Dashboard</Link>
+
         {user && (
-          <a href="#" onClick={handleLogout}>
-            Logout
-          </a>
+          <>
+            <Link to="/">Home</Link>
+            <Link to="/books">Books</Link>
+            <Link to="/borrowings">Borrowings</Link>
+            <Link to="/dashboard">Dashboard</Link>
+            <a href="#" onClick={handleLogout}>
+              Logout
+            </a>
+          </>
         )}
       </nav>
       <main>{user && <h3>Welcome, {user.name}!</h3>}</main>
