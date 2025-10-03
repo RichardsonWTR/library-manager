@@ -9,6 +9,7 @@ jest.mock("axios");
 describe("Login Component", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    localStorage.clear();
   });
 
   test("renders email and password fields", () => {
