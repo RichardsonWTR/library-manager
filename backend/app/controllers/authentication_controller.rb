@@ -13,7 +13,7 @@ class AuthenticationController < ApplicationController
 
       render json: {
         token: token,
-        user: { id: user.id, name: user.name, email: user.email }
+        user: { id: user.id, name: user.name, email: user.email, role: user.role }
       }, status: :ok
     else
       render json: { errors: "Invalid email or password" }, status: :unauthorized
